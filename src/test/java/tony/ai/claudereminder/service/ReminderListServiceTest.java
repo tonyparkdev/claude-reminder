@@ -11,6 +11,7 @@ import tony.ai.claudereminder.domain.ReminderList;
 import tony.ai.claudereminder.domain.User;
 import tony.ai.claudereminder.dto.request.ListCreateRequest;
 import tony.ai.claudereminder.dto.request.ListUpdateRequest;
+import tony.ai.claudereminder.dto.request.ReorderRequest;
 import tony.ai.claudereminder.dto.response.ListResponse;
 import tony.ai.claudereminder.exception.ResourceNotFoundException;
 import tony.ai.claudereminder.repository.ReminderListRepository;
@@ -306,16 +307,60 @@ class ReminderListServiceTest {
     class ReorderTest {
 
         @Test
-        @DisplayName("리스트 정렬 순서를 변경한다")
+        @DisplayName("여러 리스트의 정렬 순서를 일괄 변경한다")
         void reorder() {
+            ListResponse first = reminderListService.create(
+                    ListCreateRequest.builder().name("첫번째").build(), testUser.getId()
+            );
+            ListResponse second = reminderListService.create(
+                    ListCreateRequest.builder().name("두번째").build(), testUser.getId()
+            );
+            ListResponse third = reminderListService.create(
+                    ListCreateRequest.builder().name("세번째").build(), testUser.getId()
+            );
+
+            ReorderRequest request = ReorderRequest.builder()
+                    .items(List.of(
+                            ReorderRequest.OrderItem.builder()
+                                    .id(first.getId()).sortOrder(2).build(),
+                            ReorderRequest.OrderItem.builder()
+                                    .id(second.getId()).sortOrder(0).build(),
+                            ReorderRequest.OrderItem.builder()
+                                    .id(third.getId()).sortOrder(1).build()
+                    ))
+                    .build();
+
+            reminderListService.reorder(request, testUser.getId());
+
+            ListResponse foundFirst = reminderListService.findById(first.getId(), testUser.getId());
+            ListResponse foundSecond = reminderListService.findById(second.getId(), testUser.getId());
+            ListResponse foundThird = reminderListService.findById(third.getId(), testUser.getId());
+
+            assertThat(foundFirst.getSortOrder()).isEqualTo(2);
+            assertThat(foundSecond.getSortOrder()).isEqualTo(0);
+            assertThat(foundThird.getSortOrder()).isEqualTo(1);
+        }
+
+        @Test
+        @DisplayName("다른 사용자의 리스트 순서를 변경하면 예외가 발생한다")
+        void reorderOtherUsersListThrows() {
             ListResponse created = reminderListService.create(
                     ListCreateRequest.builder().name("업무").build(), testUser.getId()
             );
 
-            reminderListService.reorder(created.getId(), 5, testUser.getId());
+            User otherUser = userRepository.save(
+                    User.builder().email("other@example.com").password("pass").name("다른유저").build()
+            );
 
-            ListResponse found = reminderListService.findById(created.getId(), testUser.getId());
-            assertThat(found.getSortOrder()).isEqualTo(5);
+            ReorderRequest request = ReorderRequest.builder()
+                    .items(List.of(
+                            ReorderRequest.OrderItem.builder()
+                                    .id(created.getId()).sortOrder(5).build()
+                    ))
+                    .build();
+
+            assertThatThrownBy(() -> reminderListService.reorder(request, otherUser.getId()))
+                    .isInstanceOf(ResourceNotFoundException.class);
         }
     }
 }

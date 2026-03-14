@@ -2,6 +2,7 @@ package tony.ai.claudereminder.service.ports.in;
 
 import tony.ai.claudereminder.dto.request.ListCreateRequest;
 import tony.ai.claudereminder.dto.request.ListUpdateRequest;
+import tony.ai.claudereminder.dto.request.ReorderRequest;
 import tony.ai.claudereminder.dto.response.ListResponse;
 
 import java.util.List;
@@ -19,5 +20,5 @@ public interface ReminderListService {
 
     void delete(UUID listId, UUID userId);
 
-    void reorder(UUID listId, Integer newSortOrder, UUID userId);
+    void reorder(ReorderRequest request, UUID userId);
 }

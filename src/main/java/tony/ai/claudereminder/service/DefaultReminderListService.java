@@ -7,6 +7,7 @@ import tony.ai.claudereminder.domain.ReminderList;
 import tony.ai.claudereminder.domain.User;
 import tony.ai.claudereminder.dto.request.ListCreateRequest;
 import tony.ai.claudereminder.dto.request.ListUpdateRequest;
+import tony.ai.claudereminder.dto.request.ReorderRequest;
 import tony.ai.claudereminder.dto.response.ListResponse;
 import tony.ai.claudereminder.exception.ResourceNotFoundException;
 import tony.ai.claudereminder.repository.ReminderListRepository;
@@ -98,10 +99,12 @@ public class DefaultReminderListService implements ReminderListService {
 
     @Override
     @Transactional
-    public void reorder(UUID listId, Integer newSortOrder, UUID userId) {
-        ReminderList list = getListOrThrow(listId);
-        validateOwnership(list, userId);
-        list.updateSortOrder(newSortOrder);
+    public void reorder(ReorderRequest request, UUID userId) {
+        for (ReorderRequest.OrderItem item : request.getItems()) {
+            ReminderList list = getListOrThrow(item.getId());
+            validateOwnership(list, userId);
+            list.updateSortOrder(item.getSortOrder());
+        }
     }
 
     private ReminderList getListOrThrow(UUID listId) {

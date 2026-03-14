@@ -1,7 +1,9 @@
 package tony.ai.claudereminder.dto.response;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import tony.ai.claudereminder.domain.ReminderList;
 
 import java.time.LocalDateTime;
@@ -9,6 +11,8 @@ import java.util.UUID;
 
 @Getter
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ListResponse {
 
     private UUID id;

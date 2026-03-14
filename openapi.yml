@@ -1,0 +1,343 @@
+openapi: 3.0.3
+info:
+  title: Claude Reminder - ReminderList API
+  description: Apple Reminders 웹 클론의 리마인더 리스트 관리 API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /api/lists:
+    get:
+      tags:
+        - ReminderList
+      summary: 전체 리스트 조회
+      description: 사용자의 전체 리마인더 리스트를 sortOrder 순으로 조회한다.
+      operationId: findAllLists
+      parameters:
+        - $ref: '#/components/parameters/UserIdHeader'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListListResponse'
+
+    post:
+      tags:
+        - ReminderList
+      summary: 리스트 생성
+      description: 새로운 리마인더 리스트를 생성한다. color, icon 미지정 시 기본값(BLUE, list)이 적용된다.
+      operationId: createList
+      parameters:
+        - $ref: '#/components/parameters/UserIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListCreateRequest'
+      responses:
+        '201':
+          description: 생성 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleListResponse'
+        '400':
+          description: 유효성 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 사용자를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/lists/{listId}:
+    get:
+      tags:
+        - ReminderList
+      summary: 리스트 상세 조회
+      description: ID로 특정 리마인더 리스트를 조회한다.
+      operationId: findListById
+      parameters:
+        - $ref: '#/components/parameters/ListIdPath'
+        - $ref: '#/components/parameters/UserIdHeader'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleListResponse'
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      tags:
+        - ReminderList
+      summary: 리스트 수정
+      description: 리마인더 리스트를 수정한다. null 필드는 변경하지 않는다 (부분 수정 지원).
+      operationId: updateList
+      parameters:
+        - $ref: '#/components/parameters/ListIdPath'
+        - $ref: '#/components/parameters/UserIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListUpdateRequest'
+      responses:
+        '200':
+          description: 수정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleListResponse'
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags:
+        - ReminderList
+      summary: 리스트 삭제
+      description: 리마인더 리스트를 삭제한다. 기본 리스트(isDefault=true)는 삭제할 수 없다.
+      operationId: deleteList
+      parameters:
+        - $ref: '#/components/parameters/ListIdPath'
+        - $ref: '#/components/parameters/UserIdHeader'
+      responses:
+        '200':
+          description: 삭제 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoidResponse'
+        '400':
+          description: 기본 리스트 삭제 시도
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/lists/reorder:
+    patch:
+      tags:
+        - ReminderList
+      summary: 리스트 정렬 순서 변경
+      description: 여러 리마인더 리스트의 정렬 순서를 일괄 변경한다.
+      operationId: reorderLists
+      parameters:
+        - $ref: '#/components/parameters/UserIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderRequest'
+            example:
+              items:
+                - id: "550e8400-e29b-41d4-a716-446655440000"
+                  sortOrder: 0
+                - id: "550e8400-e29b-41d4-a716-446655440001"
+                  sortOrder: 1
+                - id: "550e8400-e29b-41d4-a716-446655440002"
+                  sortOrder: 2
+      responses:
+        '200':
+          description: 순서 변경 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoidResponse'
+        '400':
+          description: 유효성 검증 실패
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    UserIdHeader:
+      name: X-User-Id
+      in: header
+      required: true
+      description: 인증된 사용자의 UUID (추후 JWT 인증으로 대체)
+      schema:
+        type: string
+        format: uuid
+        example: "550e8400-e29b-41d4-a716-446655440000"
+
+    ListIdPath:
+      name: listId
+      in: path
+      required: true
+      description: 리마인더 리스트 UUID
+      schema:
+        type: string
+        format: uuid
+        example: "550e8400-e29b-41d4-a716-446655440001"
+
+  schemas:
+    ListCreateRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: 리스트 이름
+          example: "업무"
+        color:
+          type: string
+          description: 리스트 색상 (미지정 시 BLUE)
+          example: "RED"
+        icon:
+          type: string
+          description: 리스트 아이콘 (미지정 시 list)
+          example: "briefcase"
+
+    ListUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 리스트 이름
+          example: "개인"
+        color:
+          type: string
+          description: 리스트 색상
+          example: "GREEN"
+        icon:
+          type: string
+          description: 리스트 아이콘
+          example: "star"
+        showCompleted:
+          type: boolean
+          description: 완료 항목 표시 여부
+          example: true
+
+    ReorderRequest:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          description: 순서 변경 항목 목록
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/OrderItem'
+
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 리마인더 리스트 UUID
+        sortOrder:
+          type: integer
+          description: 새로운 정렬 순서
+
+    ListResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 리스트 UUID
+        name:
+          type: string
+          description: 리스트 이름
+        color:
+          type: string
+          description: 리스트 색상
+        icon:
+          type: string
+          description: 리스트 아이콘
+        isDefault:
+          type: boolean
+          description: 기본 리스트 여부
+        sortOrder:
+          type: integer
+          description: 정렬 순서
+        showCompleted:
+          type: boolean
+          description: 완료 항목 표시 여부
+        createdAt:
+          type: string
+          format: date-time
+          description: 생성 시각
+        updatedAt:
+          type: string
+          format: date-time
+          description: 수정 시각
+
+    SingleListResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ListResponse'
+        message:
+          type: string
+          example: "success"
+
+    ListListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListResponse'
+        message:
+          type: string
+          example: "success"
+
+    VoidResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "success"
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 에러 코드
+          example: "NOT_FOUND"
+        message:
+          type: string
+          description: 에러 메시지
+          example: "리스트을(를) 찾을 수 없습니다. ID: 550e8400-e29b-41d4-a716-446655440001"
