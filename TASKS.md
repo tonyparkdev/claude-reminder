@@ -8,59 +8,59 @@
 ## Phase 1: 뼈대 — 엔티티 + 리스트/리마인더 CRUD API (인증 없이)
 
 ### 1-1. 의존성 + 설정
-- [ ] `build.gradle.kts`에 `spring-boot-starter-validation` 의존성 추가
-- [ ] `application.yml`에 `spring.jpa.open-in-view: false` 추가
-- [ ] `config/JpaAuditingConfig.java` — `@EnableJpaAuditing` 설정 클래스 생성
+- [x] `build.gradle.kts`에 `spring-boot-starter-validation` 의존성 추가
+- [x] `application.yml`에 `spring.jpa.open-in-view: false` 추가
+- [x] ~~`config/JpaAuditingConfig.java`~~ — `@PrePersist`/`@PreUpdate` 콜백 방식 사용 (CLAUDE.md 규칙)
 
 ### 1-2. Enum + 엔티티
-- [ ] `enums/Priority.java` — `NONE, LOW, MEDIUM, HIGH`
-- [ ] `entity/User.java` — UUID PK, email(unique), password, name, createdAt, updatedAt
-- [ ] `entity/ReminderList.java` — UUID PK, name, color, icon, isDefault, sortOrder, showCompleted, `@ManyToOne User`
-- [ ] `entity/Reminder.java` — UUID PK, title, notes, dueDate, dueTime, isCompleted, completedAt, priority, isFlagged, sortOrder, `@ManyToOne ReminderList`, `@ManyToOne User`
+- [x] `enums/Priority.java` — `NONE, LOW, MEDIUM, HIGH`
+- [x] `entity/User.java` — UUID PK, email(unique), password, name, createdAt, updatedAt
+- [x] `entity/ReminderList.java` — UUID PK, name, color, icon, isDefault, sortOrder, showCompleted, `@ManyToOne User`
+- [x] `entity/Reminder.java` — UUID PK, title, notes, dueDate, dueTime, isCompleted, completedAt, priority, isFlagged, sortOrder, `@ManyToOne ReminderList`, `@ManyToOne User`
 
 ### 1-3. Repository
-- [ ] `repository/UserRepository.java` — `findByEmail`, `existsByEmail`
-- [ ] `repository/ReminderListRepository.java` — `findByUserIdOrderBySortOrder`
-- [ ] `repository/ReminderRepository.java` — `findByListId`, 스마트리스트 쿼리(today, scheduled, flagged, completed, all), 검색 쿼리
+- [x] `repository/UserRepository.java` — `findByEmail`, `existsByEmail`
+- [x] `repository/ReminderListRepository.java` — `findByUserIdOrderBySortOrder`
+- [x] `repository/ReminderRepository.java` — `findByListId`, 스마트리스트 쿼리(today, scheduled, flagged, completed, all), 검색 쿼리
 
 ### 1-4. DTO (Request)
-- [ ] `dto/request/ReminderCreateRequest.java` — title(필수), notes, dueDate, dueTime, priority, isFlagged, listId
-- [ ] `dto/request/ReminderUpdateRequest.java` — 모든 필드 옵셔널
-- [ ] `dto/request/ListCreateRequest.java` — name(필수), color, icon
-- [ ] `dto/request/ListUpdateRequest.java` — name, color, icon, showCompleted
-- [ ] `dto/request/ReorderRequest.java` — `List<OrderItem>` (id + sortOrder)
+- [x] `dto/request/ReminderCreateRequest.java` — title(필수), notes, dueDate, dueTime, priority, isFlagged, listId
+- [x] `dto/request/ReminderUpdateRequest.java` — 모든 필드 옵셔널
+- [x] `dto/request/ListCreateRequest.java` — name(필수), color, icon
+- [x] `dto/request/ListUpdateRequest.java` — name, color, icon, showCompleted
+- [x] `dto/request/ReorderRequest.java` — `List<OrderItem>` (id + sortOrder)
 
 ### 1-5. DTO (Response)
-- [ ] `dto/response/ApiResponse.java` — 공통 래퍼 (data, message)
-- [ ] `dto/response/ReminderResponse.java` — 리마인더 전체 필드 + listId
-- [ ] `dto/response/ListResponse.java` — 리스트 전체 필드 + reminderCount
-- [ ] `dto/response/SmartListCountResponse.java` — today, scheduled, all, flagged, completed 카운트
+- [x] `dto/response/ApiResponse.java` — 공통 래퍼 (data, message)
+- [x] `dto/response/ReminderResponse.java` — 리마인더 전체 필드 + listId
+- [x] `dto/response/ListResponse.java` — 리스트 전체 필드 + reminderCount
+- [x] `dto/response/SmartListCountResponse.java` — today, scheduled, all, flagged, completed 카운트
 
 ### 1-6. 예외 처리
-- [ ] `exception/ResourceNotFoundException.java` — 404
-- [ ] `exception/DuplicateResourceException.java` — 409
-- [ ] `exception/UnauthorizedException.java` — 401
-- [ ] `exception/GlobalExceptionHandler.java` — `@RestControllerAdvice`, 유효성 검증 에러 처리 포함
+- [x] `exception/ResourceNotFoundException.java` — 404
+- [x] `exception/DuplicateResourceException.java` — 409
+- [x] `exception/UnauthorizedException.java` — 401
+- [x] `exception/GlobalExceptionHandler.java` — `@RestControllerAdvice`, 유효성 검증 에러 처리 포함
 
 ### 1-7. Service + Controller (리스트)
-- [ ] `service/ReminderListService.java` — 생성(sortOrder 자동 계산), 전체 조회(카운트 포함), 단건 조회, 수정, 삭제(cascade), 순서변경
-- [ ] `controller/ReminderListController.java` — `GET /api/lists`, `GET /api/lists/{id}`, `POST /api/lists`, `PUT /api/lists/{id}`, `DELETE /api/lists/{id}`, `PATCH /api/lists/reorder`
+- [x] `service/ReminderListService.java` — 생성(sortOrder 자동 계산), 전체 조회(카운트 포함), 단건 조회, 수정, 삭제(cascade), 순서변경
+- [x] `controller/ReminderListController.java` — `GET /api/lists`, `GET /api/lists/{id}`, `POST /api/lists`, `PUT /api/lists/{id}`, `DELETE /api/lists/{id}`, `PATCH /api/lists/reorder`
 
 ### 1-8. Service + Controller (리마인더)
-- [ ] `service/ReminderService.java` — 생성, 리스트별 조회, 단건 조회, 수정, 삭제, 완료 토글(completedAt 자동), 깃발 토글, 순서변경
-- [ ] `controller/ReminderController.java` — `GET /api/reminders?listId=`, `GET /api/reminders/{id}`, `POST /api/reminders`, `PUT /api/reminders/{id}`, `DELETE /api/reminders/{id}`, `PATCH /api/reminders/{id}/complete`, `PATCH /api/reminders/{id}/flag`, `PATCH /api/reminders/reorder`
+- [x] `service/ReminderService.java` — 생성, 리스트별 조회, 단건 조회, 수정, 삭제, 완료 토글(completedAt 자동), 깃발 토글, 순서변경
+- [x] `controller/ReminderController.java` — `GET /api/reminders?listId=`, `GET /api/reminders/{id}`, `POST /api/reminders`, `PUT /api/reminders/{id}`, `DELETE /api/reminders/{id}`, `PATCH /api/reminders/{id}/complete`, `PATCH /api/reminders/{id}/flag`, `PATCH /api/reminders/reorder`
 
 ### 1-9. Service + Controller (스마트 리스트 + 검색)
-- [ ] `service/SmartListService.java` — today(오늘+지연), scheduled(날짜별 그룹핑), all(미완료 전체), flagged, completed, counts 집계
-- [ ] `controller/SmartListController.java` — `GET /api/smart-lists/today`, `scheduled`, `all`, `flagged`, `completed`, `counts`
-- [ ] `controller/SearchController.java` — `GET /api/search?q=` (제목+메모 검색, 리스트별 그룹핑)
+- [x] `service/SmartListService.java` — today(오늘+지연), scheduled(날짜별 그룹핑), all(미완료 전체), flagged, completed, counts 집계
+- [x] `controller/SmartListController.java` — `GET /api/smart-lists/today`, `scheduled`, `all`, `flagged`, `completed`, `counts`
+- [x] `controller/SearchController.java` — `GET /api/search?q=` (제목+메모 검색, 리스트별 그룹핑)
 
 ### 1-10. 초기 데이터 + 빌드 검증
-- [ ] `config/DataInitializer.java` — 테스트 유저 + "나의 리마인더" 기본 리스트 자동 생성
-- [ ] `./gradlew build` 성공 확인
-- [ ] `./gradlew bootRun` 후 curl로 리스트 CRUD 동작 확인
-- [ ] curl로 리마인더 CRUD + 완료/깃발 토글 확인
-- [ ] curl로 스마트 리스트 5종 + 검색 확인
+- [x] `config/DataInitializer.java` — 테스트 유저 + "나의 리마인더" 기본 리스트 자동 생성
+- [x] `./gradlew build` 성공 확인
+- [x] `./gradlew bootRun` 후 curl로 리스트 CRUD 동작 확인
+- [x] curl로 리마인더 CRUD + 완료/깃발 토글 확인
+- [x] curl로 스마트 리스트 5종 + 검색 확인
 
 ---
 
@@ -297,7 +297,7 @@
 
 | Phase | 설명 | 작업 수 | 상태 |
 |-------|------|---------|------|
-| 1 | 백엔드 CRUD (인증 없이) | 25 | ⬜ 미시작 |
+| 1 | 백엔드 CRUD (인증 없이) | 25 | ✅ 완료 |
 | 2 | JWT 인증 | 19 | ⬜ 미시작 |
 | 3 | 프론트엔드 초기화 + 인증 UI | 19 | ⬜ 미시작 |
 | 4 | 3-Column 레이아웃 + 사이드바 | 14 | ⬜ 미시작 |
