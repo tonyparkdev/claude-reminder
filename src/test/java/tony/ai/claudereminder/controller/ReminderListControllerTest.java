@@ -18,6 +18,7 @@ import tony.ai.claudereminder.dto.request.ListUpdateRequest;
 import tony.ai.claudereminder.dto.request.ReorderRequest;
 import tony.ai.claudereminder.repository.ReminderListRepository;
 import tony.ai.claudereminder.repository.UserRepository;
+import tony.ai.claudereminder.security.JwtTokenProvider;
 
 import java.util.List;
 import java.util.UUID;
@@ -43,7 +44,11 @@ class ReminderListControllerTest {
     @Autowired
     private ReminderListRepository reminderListRepository;
 
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+
     private User testUser;
+    private String accessToken;
 
     @BeforeEach
     void setUp() {
@@ -54,6 +59,7 @@ class ReminderListControllerTest {
                         .name("테스트 유저")
                         .build()
         );
+        accessToken = jwtTokenProvider.generateAccessToken(testUser.getId());
     }
 
     @Nested
@@ -71,7 +77,7 @@ class ReminderListControllerTest {
 
             mockMvc.perform(post("/api/lists")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isCreated())
                     .andExpect(jsonPath("$.message").value("success"))
@@ -92,25 +98,23 @@ class ReminderListControllerTest {
 
             mockMvc.perform(post("/api/lists")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
         }
 
         @Test
-        @DisplayName("존재하지 않는 userId로 생성하면 404를 반환한다")
-        void createListWithInvalidUser() throws Exception {
+        @DisplayName("인증 없이 생성하면 401을 반환한다")
+        void createListWithoutAuth() throws Exception {
             ListCreateRequest request = ListCreateRequest.builder()
                     .name("업무")
                     .build();
 
             mockMvc.perform(post("/api/lists")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", UUID.randomUUID().toString())
                             .content(objectMapper.writeValueAsString(request)))
-                    .andExpect(status().isNotFound())
-                    .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+                    .andExpect(status().isUnauthorized());
         }
     }
 
@@ -125,7 +129,7 @@ class ReminderListControllerTest {
             createTestList("개인", "BLUE");
 
             mockMvc.perform(get("/api/lists")
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.message").value("success"))
                     .andExpect(jsonPath("$.data", hasSize(2)))
@@ -137,7 +141,7 @@ class ReminderListControllerTest {
         @DisplayName("리스트가 없으면 빈 배열을 반환한다")
         void findAllEmpty() throws Exception {
             mockMvc.perform(get("/api/lists")
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data", hasSize(0)));
         }
@@ -153,7 +157,7 @@ class ReminderListControllerTest {
             ReminderList list = createTestList("업무", "RED");
 
             mockMvc.perform(get("/api/lists/{listId}", list.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.id").value(list.getId().toString()))
                     .andExpect(jsonPath("$.data.name").value("업무"))
@@ -164,7 +168,7 @@ class ReminderListControllerTest {
         @DisplayName("존재하지 않는 ID로 조회하면 404를 반환한다")
         void findByIdNotFound() throws Exception {
             mockMvc.perform(get("/api/lists/{listId}", UUID.randomUUID())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value("NOT_FOUND"));
         }
@@ -177,9 +181,10 @@ class ReminderListControllerTest {
             User otherUser = userRepository.save(
                     User.builder().email("other@example.com").password("pass").name("다른유저").build()
             );
+            String otherToken = jwtTokenProvider.generateAccessToken(otherUser.getId());
 
             mockMvc.perform(get("/api/lists/{listId}", list.getId())
-                            .header("X-User-Id", otherUser.getId().toString()))
+                            .header("Authorization", "Bearer " + otherToken))
                     .andExpect(status().isNotFound());
         }
     }
@@ -200,7 +205,7 @@ class ReminderListControllerTest {
 
             mockMvc.perform(put("/api/lists/{listId}", list.getId())
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.name").value("개인"))
@@ -219,7 +224,7 @@ class ReminderListControllerTest {
 
             mockMvc.perform(put("/api/lists/{listId}", list.getId())
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.name").value("개인"))
@@ -237,7 +242,7 @@ class ReminderListControllerTest {
             ReminderList list = createTestList("업무", "RED");
 
             mockMvc.perform(delete("/api/lists/{listId}", list.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.message").value("success"));
         }
@@ -255,7 +260,7 @@ class ReminderListControllerTest {
             );
 
             mockMvc.perform(delete("/api/lists/{listId}", defaultList.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value("BAD_REQUEST"))
                     .andExpect(jsonPath("$.message").value(containsString("기본 리스트")));
@@ -283,7 +288,7 @@ class ReminderListControllerTest {
 
             mockMvc.perform(patch("/api/lists/reorder")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.message").value("success"));

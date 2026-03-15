@@ -13,11 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 import tony.ai.claudereminder.domain.Reminder;
 import tony.ai.claudereminder.domain.ReminderList;
 import tony.ai.claudereminder.domain.User;
-import tony.ai.claudereminder.enums.Priority;
 import tony.ai.claudereminder.repository.ReminderListRepository;
 import tony.ai.claudereminder.repository.ReminderRepository;
 import tony.ai.claudereminder.repository.UserRepository;
-import tools.jackson.databind.ObjectMapper;
+import tony.ai.claudereminder.security.JwtTokenProvider;
 
 import java.util.UUID;
 
@@ -34,9 +33,6 @@ class ReminderControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private ObjectMapper objectMapper;
-
-    @Autowired
     private UserRepository userRepository;
 
     @Autowired
@@ -45,8 +41,12 @@ class ReminderControllerTest {
     @Autowired
     private ReminderRepository reminderRepository;
 
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+
     private User testUser;
     private ReminderList testList;
+    private String accessToken;
 
     @BeforeEach
     void setUp() {
@@ -56,6 +56,7 @@ class ReminderControllerTest {
         testList = reminderListRepository.save(
                 ReminderList.builder().name("업무").color("RED").sortOrder(0).user(testUser).build()
         );
+        accessToken = jwtTokenProvider.generateAccessToken(testUser.getId());
     }
 
     private Reminder createTestReminder(String title) {
@@ -81,7 +82,7 @@ class ReminderControllerTest {
 
             mockMvc.perform(post("/api/reminders")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(body))
                     .andExpect(status().isCreated())
                     .andExpect(jsonPath("$.data.title").value("회의 준비"))
@@ -98,10 +99,23 @@ class ReminderControllerTest {
 
             mockMvc.perform(post("/api/reminders")
                             .contentType(MediaType.APPLICATION_JSON)
-                            .header("X-User-Id", testUser.getId().toString())
+                            .header("Authorization", "Bearer " + accessToken)
                             .content(body))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+        }
+
+        @Test
+        @DisplayName("인증 없이 생성하면 401을 반환한다")
+        void createWithoutAuth() throws Exception {
+            String body = """
+                    {"title": "회의 준비", "listId": "%s"}
+                    """.formatted(testList.getId());
+
+            mockMvc.perform(post("/api/reminders")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(body))
+                    .andExpect(status().isUnauthorized());
         }
     }
 
@@ -117,7 +131,7 @@ class ReminderControllerTest {
 
             mockMvc.perform(get("/api/reminders")
                             .param("listId", testList.getId().toString())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data", hasSize(2)));
         }
@@ -133,7 +147,7 @@ class ReminderControllerTest {
             Reminder reminder = createTestReminder("회의 준비");
 
             mockMvc.perform(get("/api/reminders/{reminderId}", reminder.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.title").value("회의 준비"));
         }
@@ -142,7 +156,7 @@ class ReminderControllerTest {
         @DisplayName("존재하지 않는 ID로 조회하면 404를 반환한다")
         void findByIdNotFound() throws Exception {
             mockMvc.perform(get("/api/reminders/{reminderId}", UUID.randomUUID())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isNotFound());
         }
     }
@@ -157,7 +171,7 @@ class ReminderControllerTest {
             Reminder reminder = createTestReminder("완료할 항목");
 
             mockMvc.perform(patch("/api/reminders/{reminderId}/complete", reminder.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.isCompleted").value(true))
                     .andExpect(jsonPath("$.data.completedAt").isNotEmpty());
@@ -174,7 +188,7 @@ class ReminderControllerTest {
             Reminder reminder = createTestReminder("깃발 항목");
 
             mockMvc.perform(patch("/api/reminders/{reminderId}/flag", reminder.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.isFlagged").value(true));
         }
@@ -190,7 +204,7 @@ class ReminderControllerTest {
             Reminder reminder = createTestReminder("삭제할 항목");
 
             mockMvc.perform(delete("/api/reminders/{reminderId}", reminder.getId())
-                            .header("X-User-Id", testUser.getId().toString()))
+                            .header("Authorization", "Bearer " + accessToken))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.message").value("success"));
         }

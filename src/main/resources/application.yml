@@ -10,3 +10,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: create-drop
+
+jwt:
+  secret: claude-reminder-jwt-secret-key-must-be-at-least-256-bits-long-for-hs256
+  access-token-expiration: 1800000
+  refresh-token-expiration: 604800000

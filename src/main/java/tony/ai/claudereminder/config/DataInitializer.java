@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import tony.ai.claudereminder.domain.ReminderList;
@@ -20,6 +21,7 @@ public class DataInitializer implements ApplicationRunner {
 
     private final UserRepository userRepository;
     private final ReminderListRepository reminderListRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
@@ -32,7 +34,7 @@ public class DataInitializer implements ApplicationRunner {
         User testUser = userRepository.save(
                 User.builder()
                         .email("test@example.com")
-                        .password("password123")
+                        .password(passwordEncoder.encode("password123"))
                         .name("테스트 유저")
                         .build()
         );

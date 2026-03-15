@@ -67,40 +67,39 @@
 ## Phase 2: 인증 — JWT 로그인/회원가입
 
 ### 2-1. 의존성 + 설정
-- [ ] `build.gradle.kts`에 `spring-boot-starter-security` 추가
-- [ ] `build.gradle.kts`에 `jjwt-api`, `jjwt-impl`, `jjwt-jackson` (0.12.6) 추가
-- [ ] `application.yml`에 JWT secret, access-token-expiration(30분), refresh-token-expiration(7일) 추가
+- [x] `build.gradle.kts`에 `spring-boot-starter-security` 추가
+- [x] `build.gradle.kts`에 `jjwt-api`, `jjwt-impl`, `jjwt-jackson` (0.12.6) 추가
+- [x] `application.yml`에 JWT secret, access-token-expiration(30분), refresh-token-expiration(7일) 추가
 
 ### 2-2. Security 구현
-- [ ] `security/JwtTokenProvider.java` — Access/Refresh 토큰 생성, 토큰 검증, userId 추출
-- [ ] `security/JwtAuthenticationFilter.java` — `OncePerRequestFilter`, Authorization 헤더에서 Bearer 토큰 추출 → 인증 객체 설정
-- [ ] `security/UserPrincipal.java` — `UserDetails` 구현, User 엔티티 래핑, `getId()` 메서드
-- [ ] `config/SecurityConfig.java` — `SecurityFilterChain` 빈, CORS 허용, CSRF 비활성화, `/api/auth/**` + `/h2-console/**` 공개, 나머지 인증 필요
-- [ ] `config/WebConfig.java` — CORS 전역 설정 (`http://localhost:3000` 허용)
+- [x] `security/JwtTokenProvider.java` — Access/Refresh 토큰 생성, 토큰 검증, userId 추출
+- [x] `security/JwtAuthenticationFilter.java` — `OncePerRequestFilter`, Authorization 헤더에서 Bearer 토큰 추출 → 인증 객체 설정
+- [x] `security/UserPrincipal.java` — `UserDetails` 구현, User 엔티티 래핑, `getId()` 메서드
+- [x] `config/SecurityConfig.java` — `SecurityFilterChain` 빈, CORS 허용, CSRF 비활성화, `/api/auth/**` + `/h2-console/**` 공개, 나머지 인증 필요
+- [x] `config/WebConfig.java` — CORS 전역 설정 (`http://localhost:3000` 허용)
 
 ### 2-3. Auth DTO
-- [ ] `dto/request/SignUpRequest.java` — email(@Email), password(@Size min=8), name(@NotBlank)
-- [ ] `dto/request/LoginRequest.java` — email(@NotBlank), password(@NotBlank)
-- [ ] `dto/response/AuthResponse.java` — accessToken, refreshToken, tokenType("Bearer")
-- [ ] `dto/response/UserResponse.java` — id, email, name
+- [x] `dto/request/SignUpRequest.java` — email(@Email), password(@Size min=8), name(@NotBlank)
+- [x] `dto/request/LoginRequest.java` — email(@NotBlank), password(@NotBlank)
+- [x] `dto/response/AuthResponse.java` — accessToken, refreshToken, tokenType("Bearer")
+- [x] `dto/response/UserResponse.java` — id, email, name
 
 ### 2-4. Auth Service + Controller
-- [ ] `service/AuthService.java` — signup(BCrypt 해시 + 기본 리스트 자동 생성 + 이메일 중복 검증), login(인증 + JWT 발급), refresh(리프레시 토큰 → 새 액세스 토큰), getCurrentUser
-- [ ] `controller/AuthController.java` — `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/refresh`, `POST /api/auth/logout`, `GET /api/auth/me`
+- [x] `service/AuthService.java` — signup(BCrypt 해시 + 기본 리스트 자동 생성 + 이메일 중복 검증), login(인증 + JWT 발급), refresh(리프레시 토큰 → 새 액세스 토큰), getCurrentUser
+- [x] `controller/AuthController.java` — `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/refresh`, `POST /api/auth/logout`, `GET /api/auth/me`
 
 ### 2-5. 기존 코드 인증 전환
-- [ ] ReminderListController — 하드코딩 userId → `@AuthenticationPrincipal UserPrincipal` 교체
-- [ ] ReminderController — 동일 교체
-- [ ] SmartListController — 동일 교체
-- [ ] SearchController — 동일 교체
-- [ ] 각 Service에 데이터 소유권 검증 추가 (본인 리소스만 접근)
+- [x] ReminderListController — 하드코딩 userId → `@AuthenticationPrincipal UserPrincipal` 교체
+- [x] ReminderController — 동일 교체
+- [x] SmartListController — 동일 교체
+- [x] SearchController — 동일 교체
+- [x] 각 Service에 데이터 소유권 검증 추가 (본인 리소스만 접근)
 
 ### 2-6. DataInitializer 수정 + 검증
-- [ ] DataInitializer — 테스트 유저 비밀번호 BCrypt 해시 적용
-- [ ] `./gradlew build` 성공 확인
-- [ ] curl: 회원가입 → 로그인(토큰 받기) → 토큰으로 CRUD 호출 확인
-- [ ] curl: 토큰 없이 호출 시 401 확인
-- [ ] curl: Refresh 토큰으로 Access 토큰 갱신 확인
+- [x] DataInitializer — 테스트 유저 비밀번호 BCrypt 해시 적용
+- [x] `./gradlew build` 성공 확인- [x] curl: 회원가입 → 로그인(토큰 받기) → 토큰으로 CRUD 호출 확인
+- [x] curl: 토큰 없이 호출 시 401 확인
+- [x] curl: Refresh 토큰으로 Access 토큰 갱신 확인
 
 ---
 
@@ -298,7 +297,7 @@
 | Phase | 설명 | 작업 수 | 상태 |
 |-------|------|---------|------|
 | 1 | 백엔드 CRUD (인증 없이) | 25 | ✅ 완료 |
-| 2 | JWT 인증 | 19 | ⬜ 미시작 |
+| 2 | JWT 인증 | 19 | ✅ 완료 |
 | 3 | 프론트엔드 초기화 + 인증 UI | 19 | ⬜ 미시작 |
 | 4 | 3-Column 레이아웃 + 사이드바 | 14 | ⬜ 미시작 |
 | 5 | 리마인더 목록 + 생성 + 완료 | 15 | ⬜ 미시작 |
