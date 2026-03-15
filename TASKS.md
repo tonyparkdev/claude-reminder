@@ -106,46 +106,46 @@
 ## Phase 3: 프론트엔드 기반 — Next.js 초기화 + 인증 UI
 
 ### 3-1. 프로젝트 생성 + 의존성
-- [ ] `npx create-next-app@latest frontend` (TypeScript, Tailwind, App Router)
-- [ ] `npm install zustand axios date-fns lucide-react`
+- [x] `npx create-next-app@latest frontend` (TypeScript, Tailwind, App Router)
+- [x] `npm install zustand axios date-fns lucide-react`
 
 ### 3-2. 스타일 설정
-- [ ] `styles/globals.css` — CSS 변수(라이트/다크), Apple 폰트 스택, 기본 리셋, 스크롤바
-- [ ] `tailwind.config.ts` — Apple 커스텀 색상(systemBlue 등), 폰트 패밀리 확장
+- [x] `styles/globals.css` — CSS 변수(라이트/다크), Apple 폰트 스택, 기본 리셋, 스크롤바
+- [x] Tailwind v4 `@theme inline` — Apple 커스텀 색상(systemBlue 등), 폰트 패밀리 확장
 
 ### 3-3. API 클라이언트 + 유틸리티
-- [ ] `lib/api.ts` — Axios 인스턴스, baseURL, JWT 인터셉터(자동 토큰 첨부 + 401시 refresh)
-- [ ] `lib/auth.ts` — localStorage 토큰 저장/조회/삭제
-- [ ] `lib/constants.ts` — 12색 프리셋 배열, 아이콘 목록
+- [x] `lib/api.ts` — Axios 인스턴스, baseURL, JWT 인터셉터(자동 토큰 첨부 + 401시 refresh)
+- [x] `lib/auth.ts` — localStorage 토큰 저장/조회/삭제
+- [x] `lib/constants.ts` — 12색 프리셋 배열, 아이콘 목록
 
 ### 3-4. TypeScript 타입 정의
-- [ ] `types/auth.ts` — User, LoginRequest, SignUpRequest, AuthResponse
-- [ ] `types/reminder.ts` — Reminder, ReminderCreateRequest, ReminderUpdateRequest, Priority enum
-- [ ] `types/list.ts` — ReminderList, ListCreateRequest, ListUpdateRequest, SmartListCounts
+- [x] `types/auth.ts` — User, LoginRequest, SignUpRequest, AuthResponse
+- [x] `types/reminder.ts` — Reminder, ReminderCreateRequest, ReminderUpdateRequest, Priority enum
+- [x] `types/list.ts` — ReminderList, ListCreateRequest, ListUpdateRequest, SmartListCounts
 
 ### 3-5. Zustand 스토어
-- [ ] `stores/authStore.ts` — user, tokens, login/signup/logout/refreshToken actions
-- [ ] `stores/reminderStore.ts` — reminders, fetchReminders/create/update/delete/toggleComplete/toggleFlag actions
-- [ ] `stores/listStore.ts` — lists, smartListCounts, fetchLists/create/update/delete actions
-- [ ] `stores/uiStore.ts` — selectedListId, selectedListType, selectedReminderId, detailPanelOpen, searchQuery, theme
+- [x] `stores/authStore.ts` — user, tokens, login/signup/logout/refreshToken actions
+- [x] `stores/reminderStore.ts` — reminders, fetchReminders/create/update/delete/toggleComplete/toggleFlag actions
+- [x] `stores/listStore.ts` — lists, smartListCounts, fetchLists/create/update/delete actions
+- [x] `stores/uiStore.ts` — selectedListId, selectedListType, selectedReminderId, detailPanelOpen, searchQuery, theme
 
 ### 3-6. 루트 레이아웃 + 페이지
-- [ ] `app/layout.tsx` — 루트 레이아웃, Apple 폰트, ThemeProvider (html class 토글)
-- [ ] `app/page.tsx` — 인증 여부에 따라 `/login` 또는 `/reminders`로 리다이렉트
+- [x] `app/layout.tsx` — 루트 레이아웃, Apple 폰트, ThemeInitializer (html class 토글)
+- [x] `app/page.tsx` — 인증 여부에 따라 `/login` 또는 `/reminders`로 리다이렉트
 
 ### 3-7. 로그인 페이지
-- [ ] `app/login/page.tsx` — 로그인 페이지 래퍼
-- [ ] `components/auth/LoginForm.tsx` — 이메일+비밀번호 폼, Apple 스타일 카드, 에러 표시, 회원가입 링크
+- [x] `app/login/page.tsx` — 로그인 페이지 래퍼
+- [x] `components/auth/LoginForm.tsx` — 이메일+비밀번호 폼, Apple 스타일 카드, 에러 표시, 회원가입 링크
 
 ### 3-8. 회원가입 페이지
-- [ ] `app/signup/page.tsx` — 회원가입 페이지 래퍼
-- [ ] `components/auth/SignupForm.tsx` — 이름+이메일+비밀번호 폼, Apple 스타일 카드, 에러 표시, 로그인 링크
+- [x] `app/signup/page.tsx` — 회원가입 페이지 래퍼
+- [x] `components/auth/SignupForm.tsx` — 이름+이메일+비밀번호 폼, Apple 스타일 카드, 에러 표시, 로그인 링크
 
 ### 3-9. 검증
-- [ ] `npm run dev` → localhost:3000 접근 확인
-- [ ] 회원가입 폼 → 백엔드 API 호출 → 성공 시 로그인 페이지 이동 확인
-- [ ] 로그인 폼 → JWT 발급 → localStorage 저장 → `/reminders` 리다이렉트 확인
-- [ ] 미인증 상태에서 `/reminders` 접근 시 `/login`으로 리다이렉트 확인
+- [x] `npm run dev` → localhost:3000 접근 확인
+- [x] 회원가입 폼 → 백엔드 API 호출 → 성공 시 `/reminders` 리다이렉트 확인
+- [x] 로그인 폼 → JWT 발급 → localStorage 저장 → `/reminders` 리다이렉트 확인
+- [x] 미인증 상태에서 `/reminders` 접근 시 `/login`으로 리다이렉트 확인
 
 ---
 
@@ -298,7 +298,7 @@
 |-------|------|---------|------|
 | 1 | 백엔드 CRUD (인증 없이) | 25 | ✅ 완료 |
 | 2 | JWT 인증 | 19 | ✅ 완료 |
-| 3 | 프론트엔드 초기화 + 인증 UI | 19 | ⬜ 미시작 |
+| 3 | 프론트엔드 초기화 + 인증 UI | 19 | ✅ 완료 |
 | 4 | 3-Column 레이아웃 + 사이드바 | 14 | ⬜ 미시작 |
 | 5 | 리마인더 목록 + 생성 + 완료 | 15 | ⬜ 미시작 |
 | 6 | 디테일 패널 | 17 | ⬜ 미시작 |
