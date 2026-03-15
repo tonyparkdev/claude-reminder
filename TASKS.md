@@ -152,143 +152,143 @@
 ## Phase 4: 메인 레이아웃 — 3-Column + 사이드바
 
 ### 4-1. 3-Column 레이아웃
-- [ ] `app/reminders/layout.tsx` — 인증 가드 + flex 컨테이너 (Sidebar 280px | Main flex-1 | DetailPanel 350px)
-- [ ] `app/reminders/page.tsx` — 메인 뷰, 로그인 시 리스트/카운트 데이터 fetch
-- [ ] `components/layout/Sidebar.tsx` — 좌측 사이드바 컨테이너 (스마트리스트 + 구분선 + 내 리스트 + 하단 버튼)
-- [ ] `components/layout/MainContent.tsx` — 중앙 콘텐츠 영역, 빈 상태 화면 ("리스트를 선택하세요")
-- [ ] `components/layout/DetailPanel.tsx` — 우측 디테일 패널 (Phase 4에서는 빈 스켈레톤)
+- [x] `app/reminders/layout.tsx` — 인증 가드 + flex 컨테이너 (Sidebar 280px | Main flex-1 | DetailPanel 350px)
+- [x] `app/reminders/page.tsx` — 메인 뷰, 로그인 시 리스트/카운트 데이터 fetch
+- [x] `components/layout/Sidebar.tsx` — 좌측 사이드바 컨테이너 (스마트리스트 + 구분선 + 내 리스트 + 하단 버튼)
+- [x] `components/layout/MainContent.tsx` — 중앙 콘텐츠 영역, 빈 상태 화면 ("리스트를 선택하세요")
+- [x] `components/layout/DetailPanel.tsx` — 우측 디테일 패널 (Phase 4에서는 빈 스켈레톤)
 
 ### 4-2. 스마트 리스트 카드
-- [ ] `components/smart-list/SmartListNav.tsx` — 2열 CSS Grid, 5개 카드(오늘/예정/전체/깃발/완료), 각 카드에 색상 원형 아이콘 + 카운트 + 이름
-- [ ] 스마트 리스트 카운트 API 연동 (`GET /api/smart-lists/counts`)
-- [ ] 카드 클릭 시 uiStore의 selectedListType 변경
+- [x] `components/smart-list/SmartListNav.tsx` — 2열 CSS Grid, 5개 카드(오늘/예정/전체/깃발/완료), 각 카드에 색상 원형 아이콘 + 카운트 + 이름
+- [x] 스마트 리스트 카운트 API 연동 (`GET /api/smart-lists/counts`)
+- [x] 카드 클릭 시 uiStore의 selectedListType 변경
 
 ### 4-3. 내 리스트 목록
-- [ ] `components/list/ListItem.tsx` — 색상 원(12px) + 이름 + 우측 카운트 배지, 선택 시 하이라이트
-- [ ] 리스트 API 연동 (`GET /api/lists`)
-- [ ] 리스트 클릭 시 uiStore의 selectedListId 변경
+- [x] `components/list/ListItem.tsx` — 색상 원(12px) + 이름 + 우측 카운트 배지, 선택 시 하이라이트
+- [x] 리스트 API 연동 (`GET /api/lists`)
+- [x] 리스트 클릭 시 uiStore의 selectedListId 변경
 
 ### 4-4. 검색바
-- [ ] `components/common/SearchBar.tsx` — 사이드바 상단, 돋보기 아이콘 + 둥근 입력, 디바운스(300ms)
-- [ ] 검색 API 연동 (`GET /api/search?q=`)
-- [ ] 검색 결과를 메인 콘텐츠 영역에 리스트별 그룹핑 표시
+- [x] `components/common/SearchBar.tsx` — 사이드바 상단, 돋보기 아이콘 + 둥근 입력, 디바운스(300ms)
+- [x] 검색 API 연동 (`GET /api/search?q=`)
+- [x] 검색 결과를 메인 콘텐츠 영역에 리스트별 그룹핑 표시
 
 ### 4-5. 검증
-- [ ] 3-column 레이아웃이 화면에 올바르게 렌더링 확인
-- [ ] 스마트 리스트 5개 카드 표시 + 카운트 숫자 API 연동 확인
-- [ ] 내 리스트 목록 표시 + 클릭 시 선택 상태 변경 확인
-- [ ] 검색바 입력 시 검색 결과 표시 확인
+- [x] 3-column 레이아웃이 화면에 올바르게 렌더링 확인
+- [x] 스마트 리스트 5개 카드 표시 + 카운트 숫자 API 연동 확인
+- [x] 내 리스트 목록 표시 + 클릭 시 선택 상태 변경 확인
+- [x] 검색바 입력 시 검색 결과 표시 확인
 
 ---
 
 ## Phase 5: 리마인더 목록 — 조회 + 생성 + 완료
 
 ### 5-1. 리마인더 목록 표시
-- [ ] `components/reminder/ReminderList.tsx` — 리마인더 배열 렌더링, 리스트 헤더(이름, 리스트 색상), 빈 상태 화면
-- [ ] `components/reminder/ReminderItem.tsx` — 원형 체크박스(리스트 색상 테두리) + 제목 + 마감일 배지 + 깃발 아이콘 + ⓘ 버튼
-- [ ] `components/reminder/PriorityBadge.tsx` — `!`(파랑), `!!`(노랑), `!!!`(빨강) 표시
-- [ ] 리스트 선택 시 리마인더 API 호출 (`GET /api/reminders?listId=`)
-- [ ] 스마트 리스트 선택 시 스마트 리스트 API 호출 (`GET /api/smart-lists/*`)
+- [x] `components/reminder/ReminderList.tsx` — 리마인더 배열 렌더링, 리스트 헤더(이름, 리스트 색상), 빈 상태 화면
+- [x] `components/reminder/ReminderItem.tsx` — 원형 체크박스(리스트 색상 테두리) + 제목 + 마감일 배지 + 깃발 아이콘 + ⓘ 버튼
+- [x] `components/reminder/PriorityBadge.tsx` — `!`(파랑), `!!`(노랑), `!!!`(빨강) 표시
+- [x] 리스트 선택 시 리마인더 API 호출 (`GET /api/reminders?listId=`)
+- [x] 스마트 리스트 선택 시 스마트 리스트 API 호출 (`GET /api/smart-lists/*`)
 
 ### 5-2. 인라인 리마인더 추가
-- [ ] `components/reminder/ReminderForm.tsx` — "리마인더 추가" 버튼 → 인라인 텍스트 입력
-- [ ] Enter 키 → `POST /api/reminders` 호출 → 목록에 추가 → 입력 필드 유지 (연속 생성)
-- [ ] Escape 키 → 입력 취소, 입력 필드 닫기
+- [x] `components/reminder/ReminderForm.tsx` — "리마인더 추가" 버튼 → 인라인 텍스트 입력
+- [x] Enter 키 → `POST /api/reminders` 호출 → 목록에 추가 → 입력 필드 유지 (연속 생성)
+- [x] Escape 키 → 입력 취소, 입력 필드 닫기
 
 ### 5-3. 완료 토글
-- [ ] 체크박스 클릭 → `PATCH /api/reminders/{id}/complete` 호출
-- [ ] 완료 시 원형 체크박스 리스트 색상으로 채움 + 체크마크 표시
-- [ ] 완료된 항목 제목에 취소선 + 연한 텍스트 적용
+- [x] 체크박스 클릭 → `PATCH /api/reminders/{id}/complete` 호출
+- [x] 완료 시 원형 체크박스 리스트 색상으로 채움 + 체크마크 표시
+- [x] 완료된 항목 제목에 취소선 + 연한 텍스트 적용
 
 ### 5-4. 완료 섹션
-- [ ] 하단 "완료됨 (N)" 접기/펼치기 토글 영역
-- [ ] 펼침 시 완료된 리마인더 목록 표시
-- [ ] 완료 항목 체크 해제 시 미완료로 복원
+- [x] 하단 "완료됨 (N)" 접기/펼치기 토글 영역
+- [x] 펼침 시 완료된 리마인더 목록 표시
+- [x] 완료 항목 체크 해제 시 미완료로 복원
 
 ### 5-5. 검증
-- [ ] 사용자 리스트 선택 → 해당 리스트 리마인더 목록 정상 표시
-- [ ] 스마트 리스트(오늘/예정/전체/깃발/완료) 선택 → 필터된 결과 표시
-- [ ] "리마인더 추가" → 제목 입력 → Enter → 목록에 추가됨 확인
-- [ ] 연속 입력 (Enter 후 바로 다음 제목 입력) 동작 확인
-- [ ] 체크박스 클릭 → 완료 처리 → 완료 섹션으로 이동 확인
-- [ ] 완료 섹션 접기/펼치기 동작 확인
+- [x] 사용자 리스트 선택 → 해당 리스트 리마인더 목록 정상 표시
+- [x] 스마트 리스트(오늘/예정/전체/깃발/완료) 선택 → 필터된 결과 표시
+- [x] "리마인더 추가" → 제목 입력 → Enter → 목록에 추가됨 확인
+- [x] 연속 입력 (Enter 후 바로 다음 제목 입력) 동작 확인
+- [x] 체크박스 클릭 → 완료 처리 → 완료 섹션으로 이동 확인
+- [x] 완료 섹션 접기/펼치기 동작 확인
 
 ---
 
 ## Phase 6: 디테일 패널 — 리마인더 상세 편집
 
 ### 6-1. 디테일 패널 편집 폼
-- [ ] `components/layout/DetailPanel.tsx` — 완전한 편집 폼 구현
-- [ ] 제목 편집 — 큰 텍스트 입력 (`text-xl font-semibold`)
-- [ ] 메모 편집 — 멀티라인 textarea, 자동 높이 조절 (`auto-resize`)
-- [ ] 날짜 편집 — DatePicker 토글 (날짜 선택/해제)
-- [ ] 시간 편집 — TimePicker (날짜 설정 시에만 활성화)
-- [ ] 우선순위 편집 — 세그먼트 컨트롤 (없음 / ! / !! / !!!)
-- [ ] 깃발 편집 — Apple 스타일 토글 스위치
-- [ ] 리스트 변경 — 드롭다운 (색상 원 + 리스트 이름)
-- [ ] 삭제 버튼 — 하단 빨간색 "리마인더 삭제" 버튼 + 확인 다이얼로그
+- [x] `components/layout/DetailPanel.tsx` — 완전한 편집 폼 구현
+- [x] 제목 편집 — 큰 텍스트 입력 (`text-xl font-semibold`)
+- [x] 메모 편집 — 멀티라인 textarea, 자동 높이 조절 (`auto-resize`)
+- [x] 날짜 편집 — DatePicker 토글 (날짜 선택/해제)
+- [x] 시간 편집 — TimePicker (날짜 설정 시에만 활성화)
+- [x] 우선순위 편집 — 세그먼트 컨트롤 (없음 / ! / !! / !!!)
+- [x] 깃발 편집 — Apple 스타일 토글 스위치
+- [x] 리스트 변경 — 드롭다운 (색상 원 + 리스트 이름)
+- [x] 삭제 버튼 — 하단 빨간색 "리마인더 삭제" 버튼 + 확인 다이얼로그
 
 ### 6-2. 슬라이드-인 애니메이션
-- [ ] ⓘ 버튼 클릭 → 패널 오른쪽에서 슬라이드-인 (`translateX(100%)` → `translateX(0)`)
-- [ ] `transition-transform 300ms ease` 적용
-- [ ] 패널 외부 클릭 또는 닫기 버튼 → 슬라이드-아웃
+- [x] ⓘ 버튼 클릭 → 패널 오른쪽에서 슬라이드-인 (`translateX(100%)` → `translateX(0)`)
+- [x] `transition-transform 300ms ease` 적용
+- [x] 패널 외부 클릭 또는 닫기 버튼 → 슬라이드-아웃
 
 ### 6-3. 자동 저장
-- [ ] 필드 변경 시 디바운스 500ms 후 `PUT /api/reminders/{id}` 호출
-- [ ] 저장 중 표시 (옵션)
+- [x] 필드 변경 시 디바운스 500ms 후 `PUT /api/reminders/{id}` 호출
+- [x] 저장 중 표시 (옵션)
 
 ### 6-4. 날짜/시간 선택기
-- [ ] `components/common/DatePicker.tsx` — 날짜 입력 래퍼 (input type="date" 기반)
+- [x] `components/common/DatePicker.tsx` — 날짜 입력 래퍼 (input type="date" 기반)
 
 ### 6-5. 인라인 제목 편집 (메인 목록)
-- [ ] ReminderItem에서 제목 클릭 → contentEditable 또는 input으로 전환
-- [ ] Enter 또는 blur → `PUT /api/reminders/{id}` 호출하여 저장
+- [x] ReminderItem에서 제목 클릭 → contentEditable 또는 input으로 전환
+- [x] Enter 또는 blur → `PUT /api/reminders/{id}` 호출하여 저장
 
 ### 6-6. 검증
-- [ ] ⓘ 클릭 → 디테일 패널 슬라이드-인 애니메이션 확인
-- [ ] 제목/메모 수정 → 자동 저장 확인 (새로고침 후에도 유지)
-- [ ] 날짜/시간 설정/해제 동작 확인
-- [ ] 우선순위 세그먼트 컨트롤 동작 확인
-- [ ] 깃발 토글 → 깃발 스마트 리스트에 반영 확인
-- [ ] 리스트 변경 → 다른 리스트로 이동 확인
-- [ ] 삭제 → 확인 후 리마인더 제거 확인
-- [ ] 메인 목록에서 인라인 제목 편집 동작 확인
+- [x] ⓘ 클릭 → 디테일 패널 슬라이드-인 애니메이션 확인
+- [x] 제목/메모 수정 → 자동 저장 확인 (새로고침 후에도 유지)
+- [x] 날짜/시간 설정/해제 동작 확인
+- [x] 우선순위 세그먼트 컨트롤 동작 확인
+- [x] 깃발 토글 → 깃발 스마트 리스트에 반영 확인
+- [x] 리스트 변경 → 다른 리스트로 이동 확인
+- [x] 삭제 → 확인 후 리마인더 제거 확인
+- [x] 메인 목록에서 인라인 제목 편집 동작 확인
 
 ---
 
 ## Phase 7: 리스트 관리 — 생성/수정/삭제 + 테마
 
 ### 7-1. 범용 모달
-- [ ] `components/common/Modal.tsx` — backdrop blur + 어둡게, 중앙 정렬 카드, 닫기 핸들링 (Escape + 외부 클릭)
+- [x] `components/common/Modal.tsx` — backdrop blur + 어둡게, 중앙 정렬 카드, 닫기 핸들링 (Escape + 외부 클릭)
 
 ### 7-2. 리스트 생성/수정 모달
-- [ ] `components/list/ListForm.tsx` — 모달 형태, 상단 원형 프리뷰(색상+아이콘), 이름 입력, ColorPicker, 취소/완료 버튼
-- [ ] `components/list/ColorPicker.tsx` — 12색 원형 그리드 (4x3), 선택 시 체크마크 표시
-- [ ] 사이드바 하단 "리스트 추가" 버튼 → 생성 모달 오픈
-- [ ] 기존 리스트 클릭(또는 우클릭/편집 버튼) → 수정 모달 오픈 (기존값 채움)
-- [ ] 생성: `POST /api/lists` 호출 → 사이드바 목록에 추가
-- [ ] 수정: `PUT /api/lists/{id}` 호출 → 사이드바 반영
+- [x] `components/list/ListForm.tsx` — 모달 형태, 상단 원형 프리뷰(색상+아이콘), 이름 입력, ColorPicker, 취소/완료 버튼
+- [x] `components/list/ColorPicker.tsx` — 12색 원형 그리드 (4x3), 선택 시 체크마크 표시
+- [x] 사이드바 하단 "리스트 추가" 버튼 → 생성 모달 오픈
+- [x] 기존 리스트 클릭(또는 우클릭/편집 버튼) → 수정 모달 오픈 (기존값 채움)
+- [x] 생성: `POST /api/lists` 호출 → 사이드바 목록에 추가
+- [x] 수정: `PUT /api/lists/{id}` 호출 → 사이드바 반영
 
 ### 7-3. 리스트 삭제
-- [ ] 삭제 확인 다이얼로그 — "이 리스트의 모든 리마인더가 삭제됩니다"
-- [ ] 확인 시 `DELETE /api/lists/{id}` 호출
-- [ ] 기본 리스트(`isDefault=true`)는 삭제 버튼 비활성화
+- [x] 삭제 확인 다이얼로그 — "이 리스트의 모든 리마인더가 삭제됩니다"
+- [x] 확인 시 `DELETE /api/lists/{id}` 호출
+- [x] 기본 리스트(`isDefault=true`)는 삭제 버튼 비활성화
 
 ### 7-4. 다크/라이트 모드
-- [ ] `components/common/ThemeToggle.tsx` — 사이드바 하단 토글 아이콘 (☀️/🌙)
-- [ ] `<html>` 태그에 `class="dark"` 토글
-- [ ] `prefers-color-scheme` 미디어 쿼리로 시스템 설정 자동 감지 (초기값)
-- [ ] 선택값 localStorage에 저장/복원
-- [ ] 모든 컴포넌트에 Tailwind `dark:` 변형 적용 확인
+- [x] `components/common/ThemeToggle.tsx` — 사이드바 하단 토글 아이콘 (☀️/🌙)
+- [x] `<html>` 태그에 `class="dark"` 토글
+- [x] `prefers-color-scheme` 미디어 쿼리로 시스템 설정 자동 감지 (초기값)
+- [x] 선택값 localStorage에 저장/복원
+- [x] 모든 컴포넌트에 Tailwind `dark:` 변형 적용 확인
 
 ### 7-5. 검증
-- [ ] "리스트 추가" 클릭 → 모달 오픈 → 이름/색상 선택 → 생성 확인
-- [ ] 리스트 수정 → 이름/색상 변경 반영 확인
-- [ ] 리스트 삭제 → 확인 다이얼로그 → 삭제 후 사이드바에서 제거 확인
-- [ ] 기본 리스트 삭제 시도 시 방지 확인
-- [ ] 다크/라이트 모드 토글 → 전체 UI 테마 전환 확인
-- [ ] 새로고침 후에도 테마 유지 확인
-- [ ] 시스템 테마 변경 시 자동 반영 확인 (수동 설정 없을 때)
+- [x] "리스트 추가" 클릭 → 모달 오픈 → 이름/색상 선택 → 생성 확인
+- [x] 리스트 수정 → 이름/색상 변경 반영 확인
+- [x] 리스트 삭제 → 확인 다이얼로그 → 삭제 후 사이드바에서 제거 확인
+- [x] 기본 리스트 삭제 시도 시 방지 확인
+- [x] 다크/라이트 모드 토글 → 전체 UI 테마 전환 확인
+- [x] 새로고침 후에도 테마 유지 확인
+- [x] 시스템 테마 변경 시 자동 반영 확인 (수동 설정 없을 때)
 
 ---
 
@@ -299,8 +299,8 @@
 | 1 | 백엔드 CRUD (인증 없이) | 25 | ✅ 완료 |
 | 2 | JWT 인증 | 19 | ✅ 완료 |
 | 3 | 프론트엔드 초기화 + 인증 UI | 19 | ✅ 완료 |
-| 4 | 3-Column 레이아웃 + 사이드바 | 14 | ⬜ 미시작 |
-| 5 | 리마인더 목록 + 생성 + 완료 | 15 | ⬜ 미시작 |
-| 6 | 디테일 패널 | 17 | ⬜ 미시작 |
-| 7 | 리스트 관리 + 테마 | 16 | ⬜ 미시작 |
-| **합계** | | **125** | |
+| 4 | 3-Column 레이아웃 + 사이드바 | 14 | ✅ 완료 |
+| 5 | 리마인더 목록 + 생성 + 완료 | 15 | ✅ 완료 |
+| 6 | 디테일 패널 | 17 | ✅ 완료 |
+| 7 | 리스트 관리 + 테마 | 16 | ✅ 완료 |
+| **합계** | | **125** | **✅ 전체 완료** |

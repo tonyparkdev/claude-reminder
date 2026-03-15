@@ -1,45 +1,50 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { isAuthenticated } from '@/lib/auth';
+import { useState } from 'react';
+import Sidebar from '@/components/layout/Sidebar';
+import MainContent from '@/components/layout/MainContent';
+import DetailPanel from '@/components/layout/DetailPanel';
+import ListForm from '@/components/list/ListForm';
+import { useUIStore } from '@/stores/uiStore';
+import type { ReminderList } from '@/types/list';
 
 export default function RemindersPage() {
-  const router = useRouter();
+  const { detailPanelOpen } = useUIStore();
+  const [listFormOpen, setListFormOpen] = useState(false);
+  const [editingList, setEditingList] = useState<ReminderList | null>(null);
 
-  useEffect(() => {
-    if (!isAuthenticated()) {
-      router.replace('/login');
-    }
-  }, [router]);
+  const handleAddList = () => {
+    setEditingList(null);
+    setListFormOpen(true);
+  };
 
-  if (typeof window !== 'undefined' && !isAuthenticated()) {
-    return null;
-  }
+  const handleEditList = (list: ReminderList) => {
+    setEditingList(list);
+    setListFormOpen(true);
+  };
+
+  const handleCloseListForm = () => {
+    setListFormOpen(false);
+    setEditingList(null);
+  };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-system-blue/10">
-          <svg
-            className="h-10 w-10 text-system-blue"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-            />
-          </svg>
-        </div>
-        <h1 className="text-xl font-semibold text-foreground">미리알림</h1>
-        <p className="mt-2 text-sm text-tertiary-text">
-          Phase 4에서 구현 예정
-        </p>
-      </div>
+    <div className="flex h-screen overflow-hidden bg-background">
+      {/* Sidebar - 280px fixed */}
+      <Sidebar onAddList={handleAddList} onEditList={handleEditList} />
+
+      {/* Main Content - flex-1 */}
+      <MainContent />
+
+      {/* Detail Panel - 350px, slide in/out */}
+      {detailPanelOpen && <DetailPanel />}
+
+      {/* List Create/Edit Modal */}
+      <ListForm
+        isOpen={listFormOpen}
+        onClose={handleCloseListForm}
+        editingList={editingList}
+      />
     </div>
   );
 }
